@@ -1,0 +1,12 @@
+{
+  "control_group": "Control",
+  "groups": {
+    "泳道1": "Control",
+    "泳道2": "Control",
+    "泳道3": "Control",
+    "泳道4": "DrugA",
+    "泳道5": "DrugA",
+    "泳道6": "DrugB",
+    "泳道7": "DrugB"
+  }
+}

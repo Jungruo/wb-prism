@@ -1,0 +1,46 @@
+Third-Party Notices
+===================
+
+This skill's scripts/prism_plot.py adapts design patterns and portions of logic
+(XML data loading and validation, export signature verification, verification
+project readback, manifest auditing, and completion-marker execution loop) from:
+
+  Project: Achuan-2/prism-plot
+  URL:     https://github.com/Achuan-2/prism-plot
+  License: MIT (as stated in the repository README.md, "Distributed under the MIT License";
+           no separate LICENSE file was present at repository root at time of review)
+
+Substantial local adaptations made for this skill:
+  - Python 3.7-3.13 compatibility using standard library only (no openpyxl / uv / pywin32);
+    XLSX reading implemented directly over ZIP + OOXML cached values.
+  - Target GraphPad Prism 11.0.1 on Windows: native .prism ZIP deliverables with .pzfx
+    working templates; earlier iterations targeted Prism 8.0.2.
+  - Exact CreateProcess command-line form: "<prism.exe>" @"<script.pzc>" (@ outside quotes).
+  - Pure-ASCII staging root under C:\Users\Public\Documents\prism_skill_work with final
+    Unicode deliverables copied via Python, avoiding legacy .pzc non-ASCII path issues.
+  - Non-destructive process policy: baseline Prism PIDs recorded before launch and never
+    killed; only leftover NEW launcher PIDs receive graceful WM_CLOSE after completion.
+  - Configurable excess-column handling (--excess-columns drop|clear), --demo-random
+    smoke test data generation, and cached .pzf/.pzt -> .pzfx template conversion.
+
+Original MIT License text
+------------------------
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
